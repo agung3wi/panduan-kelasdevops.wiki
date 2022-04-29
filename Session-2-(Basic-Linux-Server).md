@@ -274,10 +274,27 @@ Ubah **PACKAGE_NAME** dengan package yang ingin diinstall.
 sudo apt-get install -y php7.4-cli php7.4-json php7.4-common php7.4-mysql php7.4-zip php7.4-gd php7.4-mbstring php7.4-curl php7.4-xml php7.4-bcmath
 ```
 
+6. Untuk melihat modul-modul yang telah terinstal
+```
+php -m
+```
 
-Command | Kegunaan
---- | --- 
-**php7.4-cli** | *command interpreter*, berguna untuk untuk menguji skrip PHP dari shell atau melakukan tugas skrip shell umum
+7. Tambahkan script dibawah ini ke file konfigurasi nginx yang sebelumnya dibuat **(/etc/nginx/sites-enabled/)**
+> Tambahkan `index.php`, menjadi 
+```
+index index.php index.html index.htm;
+```
+> Tambahkan juga script dibawah ini
+```
+location ~ \.php$ {
+     include snippets/fastcgi-php.conf;
+     fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+}
+```
+
+8. Testing
+Untuk menguji konfigurasi PHP yang telah diatur, buat PHP script dengan fungsi **phpinfo()** *(atau fungsi PHP lain)* pada file index.php
+
 
 
 # Konfigurasi DNS server
