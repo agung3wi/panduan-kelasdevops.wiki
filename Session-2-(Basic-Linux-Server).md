@@ -1,11 +1,10 @@
 Materi Basic Linux Server : 
 1. [Basic Command Line](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#basic-command-line)
 2. [Install & Konfigurasi Webserver](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#install--konfigurasi-webserver)
-3. [Konfigurasi DNS server](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#konfigurasi-dns-server)
-4. [Install Database Server](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#install-database-server)
-5. [Install PHP & Library Extension](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#install-php--library-extension)
-6. [Install & Konfigurasi Firewall](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#install--konfigurasi-firewall)
-7. [Menggunakan Rsync untuk Deploy Aplikasi](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#menggunakan-rsync-untuk-deploy-aplikasi)
+3. [Install Database Server](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#install-database-server)
+4. [Install PHP & Library Extension](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#install-php--library-extension)
+5. [Install & Konfigurasi Firewall](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#install--konfigurasi-firewall)
+6. [Menggunakan Rsync untuk Deploy Aplikasi](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#menggunakan-rsync-untuk-deploy-aplikasi)
 
 
 ***
@@ -168,7 +167,7 @@ Command untuk menampilkan perintah yang digunakan sebelumnya.
 ### nginx
 > Nginx adalah salah satu server web terpopuler di dunia dan berperan sebagai hos dari sebagian situs terbesar dan situs yang memiliki lalu lintas tertinggi di jagad internet. [Referensi](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-20-04-id)
 
-#### Menginstall nginx
+#### Instalasi nginx
 ```
 sudo apt update
 sudo apt install nginx
@@ -250,6 +249,7 @@ nano index.html
 
 > [Referensi](https://www.digitalocean.com/community/tutorials/how-to-install-php-7-4-and-set-up-a-local-development-environment-on-ubuntu-20-04)
 
+#### Instalasi PHP Apache
 1. Masuk ke root `sudo su`
 2. Install repository `ppa:ondrej/php`.  
 ```
@@ -268,18 +268,19 @@ sudo apt install php7.4-fpm
 php -v
 ```
 
-5. Selain menginstall PHP, beberapa tambahan PHP modules juga dapat ditambahkan atau diinstall. `sudo apt-get install php7.4-PACKAGE_NAME`.
-Ubah **PACKAGE_NAME** dengan package yang ingin diinstall.
+#### Instalasi PHP Module
+Selain menginstall PHP, beberapa tambahan PHP modules juga dapat ditambahkan atau diinstall. `sudo apt-get install php7.4-PACKAGE_NAME`. Ubah **PACKAGE_NAME** dengan package yang ingin diinstall.
 ```
 sudo apt-get install -y php7.4-cli php7.4-json php7.4-common php7.4-mysql php7.4-zip php7.4-gd php7.4-mbstring php7.4-curl php7.4-xml php7.4-bcmath
 ```
 
-6. Untuk melihat modul-modul yang telah terinstal
+Untuk melihat modul-modul yang telah terinstal
 ```
 php -m
 ```
 
-7. Tambahkan script dibawah ini ke file konfigurasi nginx yang sebelumnya dibuat **(/etc/nginx/sites-enabled/)**
+#### Konfigurasi
+Tambahkan script dibawah ini ke file konfigurasi nginx yang sebelumnya dibuat **(/etc/nginx/sites-enabled/)**
 > Tambahkan `index.php`, menjadi 
 ```
 index index.php index.html index.htm;
@@ -292,12 +293,14 @@ location ~ \.php$ {
 }
 ```
 
-8. Testing
+#### Testing
 Untuk menguji konfigurasi PHP yang telah diatur, buat PHP script dengan fungsi **phpinfo()** *(atau fungsi PHP lain)* pada file index.php
-
-
-
-# Konfigurasi DNS server
+Contoh :
+```
+<?php
+    echo 'Hello World!';
+?>
+```
 
 
 ***
@@ -305,6 +308,38 @@ Untuk menguji konfigurasi PHP yang telah diatur, buat PHP script dengan fungsi *
 
 # Install Database Server
 
+### MySQL
+> MySQL adalah sebuah DBMS (Database Management System) menggunakan perintah SQL (Structured Query Language) yang banyak digunakan saat ini dalam pembuatan aplikasi berbasis website.
+
+#### Instalasi MySQL
+```
+sudo apt install mysql-server
+```
+Untuk menjalankan SQL 
+```
+sudo systemctl start mysql.service
+```
+
+#### Konfigurasi MySQL
+```
+sudo mysql_secure_installation
+```
+
+> Untuk masuk ke MySQL
+```
+mysql -u root
+```
+
+#### Membuat User MySQL dan mengatur privileges
+```
+CREATE USER 'username'@'host' IDENTIFIED WITH BY 'password';
+```
+> **contoh** : `CREATE USER 'bambang'@'%' IDENTIFIED BY 'inipasswordnya';`
+
+Untuk mengatur privileges user
+```
+GRANT PRIVILEGE ON database.table TO 'username'@'host';
+```
 
 ***
 
