@@ -166,7 +166,7 @@ Command untuk menampilkan perintah yang digunakan sebelumnya.
 # Install & konfigurasi webserver
 
 ### nginx
-> Nginx adalah salah satu server web terpopuler di dunia dan berperan sebagai hos dari sebagian situs terbesar dan situs yang memiliki lalu lintas tertinggi di jagad internet.
+> Nginx adalah salah satu server web terpopuler di dunia dan berperan sebagai hos dari sebagian situs terbesar dan situs yang memiliki lalu lintas tertinggi di jagad internet. [Referensi](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-20-04-id)
 
 #### Menginstall nginx
 ```
@@ -246,9 +246,38 @@ nano index.html
 ```
 
 
-### apache
+### PHP Apache
 
-***
+> [Referensi](https://www.digitalocean.com/community/tutorials/how-to-install-php-7-4-and-set-up-a-local-development-environment-on-ubuntu-20-04)
+
+1. Masuk ke root `sudo su`
+2. Install repository `ppa:ondrej/php`.  
+```
+sudo add-apt-repository ppa:ondrej/php
+sudo apt-get update
+```
+> Bagi yang menggunakan vps aws, bisa melewati step ini (menambah repository).
+
+3. Install php 7.4
+```
+sudo apt install php7.4-fpm
+```
+
+4. Mengecek versi yang terinstall
+```
+php -v
+```
+
+5. Selain menginstall PHP, beberapa tambahan PHP modules juga dapat ditambahkan atau diinstall. `sudo apt-get install php7.4-PACKAGE_NAME`.
+Ubah **PACKAGE_NAME** dengan package yang ingin diinstall.
+```
+sudo apt-get install -y php7.4-cli php7.4-json php7.4-common php7.4-mysql php7.4-zip php7.4-gd php7.4-mbstring php7.4-curl php7.4-xml php7.4-bcmath
+```
+
+
+Command | Kegunaan
+--- | --- 
+**php7.4-cli** | *command interpreter*, berguna untuk untuk menguji skrip PHP dari shell atau melakukan tugas skrip shell umum
 
 
 # Konfigurasi DNS server
