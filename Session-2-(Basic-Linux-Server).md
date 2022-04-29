@@ -1,11 +1,14 @@
 Materi Basic Linux Server : 
 1. [Basic Command Line](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#basic-command-line)
-2. [Install & Konfigurasi Webserver](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#basic-command-line)
-3. Konfigurasi DNS server
-4. Install Database Server
-5. Install PHP & Library Extension
-6. Install & Konfigurasi Firewall
-7. Menggunakan Rsync untuk Deploy Aplikasi
+2. [Install & Konfigurasi Webserver](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#install--konfigurasi-webserver)
+3. [Konfigurasi DNS server](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#konfigurasi-dns-server)
+4. [Install Database Server](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#install-database-server)
+5. [Install PHP & Library Extension](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#install-php--library-extension)
+6. [Install & Konfigurasi Firewall](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#install--konfigurasi-firewall)
+7. [Menggunakan Rsync untuk Deploy Aplikasi](https://github.com/agung3wi/panduan-kelasdevops/wiki/Session-2-(Basic-Linux-Server)#menggunakan-rsync-untuk-deploy-aplikasi)
+
+
+***
 
 
 # Basic Command Line
@@ -158,13 +161,26 @@ Command untuk menampilkan perintah yang digunakan sebelumnya.
 ### Command Lainnya
 **Referensi commmand lainnya dapat dilihat [disini](https://hackr.io/blog/basic-linux-commands)**
 
+
+***
+
+
 # Install & konfigurasi webserver
+
+
+***
 
 
 # Konfigurasi DNS server
 
 
+***
+
+
 # Install Database Server
+
+
+***
 
 
 #
