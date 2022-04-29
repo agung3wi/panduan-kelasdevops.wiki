@@ -156,8 +156,6 @@ history
 ```
 Command untuk menampilkan perintah yang digunakan sebelumnya.
 
----
-
 ### Command Lainnya
 **Referensi commmand lainnya dapat dilihat [disini](https://hackr.io/blog/basic-linux-commands)**
 
@@ -167,6 +165,41 @@ Command untuk menampilkan perintah yang digunakan sebelumnya.
 
 # Install & konfigurasi webserver
 
+### nginx
+> Nginx adalah salah satu server web terpopuler di dunia dan berperan sebagai hos dari sebagian situs terbesar dan situs yang memiliki lalu lintas tertinggi di jagad internet.
+
+#### Menginstall nginx
+```
+sudo apt update
+sudo apt install nginx
+```
+
+#### Memeriksa Server web
+Dengan sistem init *systemd* untuk memastikan layanan sedang berjalan dengan command 
+```
+systemctl status nginx
+```
+> untuk mengecek apakah server web sudah berjalan dapat dilakukan juga dengan mengakses ip publiknya.
+![image](https://user-images.githubusercontent.com/68054503/165979495-17b0301e-b4b3-4a2d-acf1-eff85a12f22c.png)
+**Cek IP** `curl ip.me`
+
+** Untuk menghentikan server web
+```
+sudo systemctl stop nginx
+```
+
+** Untuk menjalankan server web
+```
+sudo systemctl start nginx
+```
+
+** Untuk menghentikan lalu menjalankan layanan lagi
+```
+sudo systemctl restart nginx
+```
+
+
+### apache
 
 ***
 
